@@ -7,7 +7,10 @@ AIclass/
 ├── practice01/          # 练习目录1：基础LLM调用
 │   └── llm_client.py    # LLM客户端代码
 ├── practice02/          # 练习目录2：交互式聊天
-│   └── chat_client.py   # 交互式聊天客户端代码
+│   ├── chat_client.py   # 交互式聊天客户端代码
+│   └── chat_client_with_tools.py   # 带工具调用的聊天客户端代码
+├── practice03/          # 练习目录3：工具函数
+│   └── tools.py         # 工具函数实现
 ├── venv/               # Python虚拟环境
 ├── .env                # 环境配置文件
 ├── .env.example        # 环境配置示例文件
@@ -94,6 +97,68 @@ python practice01/llm_client.py
 4. 查看模型的流式回答
 5. 按Ctrl+C退出程序
 
+### practice03/tools.py
+
+这是一个工具函数库，实现了5个文件操作相关的功能。
+
+#### 主要功能：
+
+1. **list_files(directory)**：列出指定目录下的所有文件及其基本属性（大小、修改时间等）
+2. **rename_file(directory, old_name, new_name)**：修改指定目录下的文件名称
+3. **delete_file(directory, filename)**：删除指定目录下的文件
+4. **create_file(directory, filename, content)**：在指定目录下创建新文件并写入内容
+5. **read_file(directory, filename)**：读取指定目录下的文件内容
+6. **curl(url)**：通过HTTP请求访问指定URL并返回网页内容
+
+#### 使用方法：
+
+```python
+from practice03.tools import list_files, rename_file, delete_file, create_file, read_file
+
+# 列出目录文件
+print(list_files("e:\\AIclass"))
+
+# 重命名文件
+print(rename_file("e:\\AIclass", "old.txt", "new.txt"))
+
+# 删除文件
+print(delete_file("e:\\AIclass", "file.txt"))
+
+# 创建文件
+print(create_file("e:\\AIclass", "new_file.txt", "Hello, world!"))
+
+# 读取文件
+print(read_file("e:\AIclass", "file.txt"))
+
+# 访问网页
+print(curl("https://www.example.com"))
+```
+
+### practice02/chat_client_with_tools.py
+
+这是一个带工具调用功能的交互式聊天客户端，基于chat_client.py扩展而来。
+
+#### 主要功能：
+
+1. **终端交互**：支持在终端中输入聊天内容
+2. **工具调用**：能够使用practice03中的6个工具函数
+3. **历史记录**：自动将聊天记录添加到上下文中，实现连续对话
+4. **信号处理**：支持按Ctrl+C退出程序
+5. **错误处理**：包含完善的错误处理机制
+6. **历史记录管理**：限制聊天历史长度，避免token超限
+
+#### 使用方法：
+
+1. 复制`env.example`为`.env`并填写正确的配置信息
+2. 运行`python practice02/chat_client_with_tools.py`
+3. 在终端中输入需要工具执行的请求，例如：
+   - "列出e:\AIclass目录下的文件"
+   - "在e:\AIclass目录下创建一个test.txt文件，内容为'Hello World'"
+   - "读取e:\AIclass目录下的test.txt文件内容"
+   - "访问https://www.example.com并返回网页内容"
+4. 查看模型的回答和工具执行结果
+5. 按Ctrl+C退出程序
+
 ## 注意事项
 
 - 确保`.env`文件中的配置信息正确
@@ -101,3 +166,4 @@ python practice01/llm_client.py
 - 对于本地LM Studio服务，使用HTTP协议而非HTTPS
 - practice01需要确保`test.txt`文件存在且包含有效内容
 - practice02支持连续对话，会自动管理聊天历史
+- practice03中的工具函数需要相应的文件系统权限
